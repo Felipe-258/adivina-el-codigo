@@ -2,8 +2,9 @@
   <q-item
     clickable
     tag="a"
-    target="_blank"
-    :href="link"
+    :to="link.startsWith('/') ? link : undefined"
+    :href="link.startsWith('http') ? link : undefined"
+    :target="link.startsWith('http') ? '_blank' : undefined"
   >
     <q-item-section
       v-if="icon"
@@ -23,13 +24,8 @@
 export interface EssentialLinkProps {
   title: string;
   caption?: string;
-  link?: string;
+  link: string;
   icon?: string;
-};
-
-withDefaults(defineProps<EssentialLinkProps>(), {
-  caption: '',
-  link: '#',
-  icon: '',
-});
+}
+defineProps<EssentialLinkProps>();
 </script>

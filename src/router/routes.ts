@@ -4,7 +4,12 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
+    children: [
+      { path: '', component: () => import('pages/IndexPage.vue') },
+      { path: 'versus', component: () => import('pages/screens/versusPage.vue') },
+      { path: 'quienAdivinaPrimero', component: () => import('pages/screens/quienAdivinaPrimeroPage.vue') },
+      { path: 'truco', component: () => import('pages/screens/anotadorTrucoPage.vue') },
+    ],
   },
 
   // Always leave this as last one,
